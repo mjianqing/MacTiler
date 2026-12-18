@@ -22,3 +22,13 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             build
+      - name: Package app (ad-hoc signed)
+        run: |
+          codesign --force --deep --sign - --entitlements Resources/MacTiler.entitlements build/Build/Products/Release/MacTiler.app
+          codesign --verify --deep --strict build/Build/Products/Release/MacTiler.app
+          ditto -c -k --norsrc --keepParent build/Build/Products/Release/MacTiler.app MacTiler-macOS.zip
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacTiler-macOS
+          path: MacTiler-macOS.zip

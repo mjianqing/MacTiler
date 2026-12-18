@@ -6,7 +6,9 @@
 
 macOS 原生菜单栏分屏工具：六种窗口布局、一键重排、拖窗互换，纯 Swift + AppKit + Accessibility 实现，无 Electron，不关闭 SIP。
 
-![MacTiler 六种布局示意](docs/layouts.svg)
+![MacTiler 界面示意](docs/preview.jpg)
+
+*界面示意：1/4 | 1/4 | 1/2 布局与菜单栏面板*
 
 ## 特性
 
@@ -28,6 +30,10 @@ macOS 原生菜单栏分屏工具：六种窗口布局、一键重排、拖窗�
 | `⌃⌥⌘5` | 宽｜窄｜窄 | 50% · 25% · 25% | `half-quarters-quarters` |
 | `⌃⌥⌘6` | 窄｜宽｜窄 | 25% · 50% · 25% | `quarter-half-quarter` |
 
+![MacTiler 六种布局切换示意](docs/layouts-demo.gif)
+
+*六种布局切换示意（`⌃⌥⌘1`–`6`）*
+
 > 铺满模式只把第 1 个可排窗扩展到 100% 工作区，其余窗口保持不动；两等分等布局在单窗时只占对应槽位，另半留空。
 
 其他快捷键：
@@ -43,6 +49,14 @@ macOS 原生菜单栏分屏工具：六种窗口布局、一键重排、拖窗�
 截图快捷键可在「截图偏好…」中修改，默认不占用系统截图快捷键 `⌘⇧3/4/5`。
 
 ## 安装与运行
+
+### 直接下载
+
+在 [Releases](https://github.com/mjianqing/MacTiler/releases/latest) 下载 `MacTiler-v*-macOS.zip`，解压后把 `MacTiler.app` 拖到 `/Applications`。
+
+- 通用二进制，支持 Apple Silicon 与 Intel Mac，需要 macOS 13+
+- 发布包为 ad-hoc 签名，未经 Apple 公证。首次打开如果被系统拦截，请到 **系统设置 → 隐私与安全性** 底部点击 **仍要打开**（或右键 `MacTiler.app` 选择 **打开**）
+- 打开后按下方「授权」步骤授予辅助功能权限
 
 ### 从源码构建
 
