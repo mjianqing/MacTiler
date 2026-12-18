@@ -1,67 +1,115 @@
 # MacTiler
 
-macOS 原生菜单栏分屏（Swift + Accessibility）。对齐 **PRD v1.3**：六种策略（**铺满** + 五种全竖条）+ 一键重排 + **拖窗互换**。不关 SIP；无 Electron；无跨桌面记忆；无命名档案。
+[![CI](https://github.com/mjianqing/MacTiler/actions/workflows/ci.yml/badge.svg)](https://github.com/mjianqing/MacTiler/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black)
 
-## 编译运行
+macOS 原生菜单栏分屏工具：六种窗口布局、一键重排、拖窗互换，纯 Swift + AppKit + Accessibility 实现，无 Electron，不关闭 SIP。
+
+![MacTiler 六种布局示意](docs/layouts.svg)
+
+## 特性
+
+- **六种布局**：铺满 + 五种全竖条分屏，快捷键 `⌃⌥⌘1`–`6` 直选
+- **拖窗互换**：按住窗口标题栏拖到另一个可管理窗口上松手，两者位置互换
+- **全局快捷键**：重排、切换布局、暂停铺砖，无需打开菜单
+- **菜单栏常驻**：状态栏图标随当前布局变化，不占 Dock
+- **截图工具**：选区截图 `⌃⌥⌘S`、焦点屏整屏截图 `⌃⌥⌘A`，可复制到剪贴板或保存到桌面
+- **自动重排**：可选在窗口增减时按当前布局重新排列
+
+## 布局与快捷键
+
+| 快捷键 | 布局 | 示意 | id |
+|--------|------|------|----|
+| `⌃⌥⌘1` | 铺满 | 单窗占满工作区 | `maximize` |
+| `⌃⌥⌘2` | 两等分 | 50% · 50% | `two-halves` |
+| `⌃⌥⌘3` | 三等分 | 1/3 · 1/3 · 1/3 | `three-thirds` |
+| `⌃⌥⌘4` | 窄｜窄｜宽 | 25% · 25% · 50% | `quarters-quarters-half` |
+| `⌃⌥⌘5` | 宽｜窄｜窄 | 50% · 25% · 25% | `half-quarters-quarters` |
+| `⌃⌥⌘6` | 窄｜宽｜窄 | 25% · 50% · 25% | `quarter-half-quarter` |
+
+> 铺满模式只把第 1 个可排窗扩展到 100% 工作区，其余窗口保持不动；两等分等布局在单窗时只占对应槽位，另半留空。
+
+其他快捷键：
+
+| 动作 | 快捷键 |
+|------|--------|
+| 按当前布局重排 | `⌃⌥⌘R` |
+| 循环上 / 下一个布局 | `⌃⌥⌘[` / `⌃⌥⌘]` |
+| 暂停 / 恢复铺砖 | `⌃⌥⌘P` |
+| 选区截图 | `⌃⌥⌘S` |
+| 焦点屏整屏截图 | `⌃⌥⌘A` |
+
+截图快捷键可在「截图偏好…」中修改，默认不占用系统截图快捷键 `⌘⇧3/4/5`。
+
+## 安装与运行
+
+### 从源码构建
+
+需要 macOS 13+ 和 Xcode 15+。
 
 ```bash
-cd ~/Documents/github/mac-tiler
-xcodegen generate
-xcodebuild -scheme MacTiler -configuration Debug -derivedDataPath build
-open build/Build/Products/Debug/MacTiler.app
+git clone https://github.com/mjianqing/MacTiler.git
+cd MacTiler
+
+xcodebuild \
+  -project MacTiler.xcodeproj \
+  -scheme MacTiler \
+  -configuration Release \
+  -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO \
+  build
+
+open build/Build/Products/Release/MacTiler.app
 ```
 
-系统设置 → 隐私与安全性 → 辅助功能 → 勾选 **MacTiler**。
+> `project.yml` 保留了 XcodeGen 工程配置；修改配置后可执行 `xcodegen generate` 重新生成工程。用 Xcode 直接运行时，在 Signing & Capabilities 里选择你自己的开发团队即可。
 
-## 策略（左→右竖条）
+建议把 `MacTiler.app` 拖入 `/Applications` 后再授权，避免每次移动路径都需要重新授权。
 
-菜单用**竖条线框图标**示意（PRD v1.3），不写分数主文案；旁注快捷键 ⌃⌥⌘1…6。状态栏图标随当前布局切换。
+### 授权
 
-| 快捷键 | 线框含义 | id |
-|--------|----------|-----|
-| ⌃⌥⌘1 | 铺满（满宽单条） | `maximize` |
-| ⌃⌥⌘2 | 两等分 | `two-halves` |
-| ⌃⌥⌘3 | 三等分 | `three-thirds` |
-| ⌃⌥⌘4 | 窄\|窄\|宽 | `quarters-quarters-half` |
-| ⌃⌥⌘5 | 宽\|窄\|窄 | `half-quarters-quarters` |
-| ⌃⌥⌘6 | 窄\|宽\|窄 | `quarter-half-quarter` |
-
-`maximize`：第 1 个可排窗 = 100% workArea；多窗时其余不动。与 `two-halves` 单窗「只占半槽、另半留空」区分清楚。
-
-已作废：`half-two-quarters`（半屏 + 上下两四分）。
-
-## 快捷键
-
-| 动作 | 键 |
-|------|----|
-| 重排 | ⌃⌥⌘R |
-| 循环策略 | ⌃⌥⌘[ / ] |
-| 直选 | ⌃⌥⌘1…6 |
-| 暂停 | ⌃⌥⌘P |
+1. 打开 MacTiler，菜单栏右侧会出现竖条线框图标。
+2. 打开 **系统设置 → 隐私与安全性 → 辅助功能**，勾选 **MacTiler**。
+3. 如果要使用截图功能，再到 **屏幕录制** 中授权（与辅助功能相互独立）。
+4. 若开关已开但仍提示无权限：关闭开关、用 `−` 移除、退出 App 后重新打开并授权；必要时可执行 `tccutil reset Accessibility com.junmaly.mactiler` 后重新授权。
 
 ## 拖拽互换
 
-按住可管理窗 A，拖到另一可管理窗 B 区域内松手（拖移距离 ≥ ~48pt）→ 两者 frame 互换。暂停时不互换。
+按住窗口标题栏拖动窗口 A，拖到另一个可管理窗口 B 的区域内松手（移动距离 ≥ 约 48pt），两者 frame 互换。边缘拖拽调整大小不会触发互换；暂停铺砖时也不生效。
 
-偏好：`~/Library/Application Support/MacTiler/preferences.json`
+## 配置与日志
 
-## 安装（DMG）
+- 偏好设置：`~/Library/Application Support/MacTiler/preferences.json`
+- 运行日志：`~/Library/Logs/MacTiler.log`
+- Bundle ID：`com.junmaly.mactiler`
 
-1. **只装一份**：打开 `dist/MacTiler-*.dmg`，拖到「应用程序」（`/Applications/MacTiler.app`）。不要从 Downloads / 挂载卷直接跑。
-2. 打开「应用程序 / MacTiler」（无 Dock 图标，看菜单栏右侧竖条线框）。
-3. **系统设置 → 隐私与安全性 → 辅助功能**：勾选 **MacTiler**（路径应是 `/Applications`）。
-4. **换包后**：同 Team（`G2B4QZWQN7`）覆盖安装一般**不必**重授。若开关已开仍提示无权限：先关掉 →「−」移除 → 退出 App → 再开并授权。高级：`tccutil reset Accessibility com.junmaly.mactiler`（需你自己在终端执行）。
-5. 截图用的「屏幕录制」与辅助功能分线，互不影响。
-6. 日志：`~/Library/Logs/MacTiler.log`。
-
-### 发版签发（本地）
+## 开发与验证
 
 ```bash
-./Scripts/package-dmg.sh
+# 运行布局引擎离线自测
+swift Tools/layout_engine_selftest.swift
+
+# 无签名构建 Release
+xcodebuild -project MacTiler.xcodeproj -scheme MacTiler \
+  -configuration Release -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO build
 ```
 
-- 要求：钥匙串有 **Apple Development: junmaly@gmail.com (JP9BN6938U)**，Team `G2B4QZWQN7`。
-- 脚本拒绝打包 **ad-hoc**（`Signature=adhoc`）。
-- 本机暂无 **Developer ID Application**；对外公证/少 Gatekeeper 摩擦需 Anna 配置 Developer ID 后再改 identity。
-- `bundle id` 冻结：`com.junmaly.mactiler`（勿改正式版）。
+仓库的 CI 会在 macOS runner 上运行布局自测和无签名构建。
 
+## 项目结构
+
+```text
+.
+├── Sources/MacTiler/       # App 源码（SwiftUI/AppKit + Accessibility）
+├── Resources/              # Info.plist、entitlements
+├── Tools/                  # 布局自测与诊断脚本
+├── Scripts/package-dmg.sh  # 本地 DMG 打包脚本
+├── docs/layouts.svg        # 布局示意图
+└── MacTiler.xcodeproj      # Xcode 工程
+```
+
+## 许可
+
+[MIT](LICENSE) © 2026 见青

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="MacTiler 六种布局示意">
+  <defs>
+    <style>
+      .bg { fill: #f6faf9; }
+      .title { font: 600 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #132a26; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5a716c; }
+      .card { fill: #ffffff; stroke: #dce9e5; stroke-width: 1; }
+      .screen { fill: #eef6f4; stroke: #c7ddd7; stroke-width: 1; }
+      .slot { fill: #0f766e; opacity: .82; }
+      .slot-light { fill: #5ed0c2; opacity: .55; }
+      .name { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #132a26; }
+      .key { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f766e; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="300" rx="20"/>
+  <text x="28" y="38" class="title">六种窗口布局</text>
+  <text x="28" y="58" class="sub">⌃⌥⌘1–6 一键切换，状态栏图标同步变化</text>
+
+  <!-- maximize -->
+  <g transform="translate(28,78)">
+    <rect class="card" width="176" height="192" rx="14"/>
+    <rect class="screen" x="20" y="18" width="136" height="80" rx="6"/>
+    <rect class="slot" x="22" y="20" width="132" height="76" rx="4"/>
+    <text x="20" y="128" class="name">铺满</text>
+    <text x="20" y="148" class="key">⌃⌥⌘1 maximize</text>
+    <text x="20" y="170" class="sub">单窗占满工作区</text>
+  </g>
+
+  <!-- two halves -->
+  <g transform="translate(220,78)">
+    <rect class="card" width="176" height="192" rx="14"/>
+    <rect class="screen" x="20" y="18" width="136" height="80" rx="6"/>
+    <rect class="slot" x="22" y="20" width="65" height="76" rx="4"/>
+    <rect class="slot-light" x="89" y="20" width="65" height="76" rx="4"/>
+    <text x="20" y="128" class="name">两等分</text>
+    <text x="20" y="148" class="key">⌃⌥⌘2 two-halves</text>
+    <text x="20" y="170" class="sub">左右各 50%</text>
+  </g>
+
+  <!-- three thirds -->
+  <g transform="translate(412,78)">
+    <rect class="card" width="176" height="192" rx="14"/>
+    <rect class="screen" x="20" y="18" width="136" height="80" rx="6"/>
+    <rect class="slot" x="22" y="20" width="42" height="76" rx="4"/>
+    <rect class="slot" x="67" y="20" width="42" height="76" rx="4"/>
+    <rect class="slot-light" x="112" y="20" width="42" height="76" rx="4"/>
+    <text x="20" y="128" class="name">三等分</text>
+    <text x="20" y="148" class="key">⌃⌥⌘3 three-thirds</text>
+    <text x="20" y="170" class="sub">左中右各 1/3</text>
+  </g>
+
+  <!-- quarters-quarters-half -->
+  <g transform="translate(604,78)">
+    <rect class="card" width="176" height="192" rx="14"/>
+    <rect class="screen" x="20" y="18" width="136" height="80" rx="6"/>
+    <rect class="slot" x="22" y="20" width="31" height="76" rx="4"/>
+    <rect class="slot" x="56" y="20" width="31" height="76" rx="4"/>
+    <rect class="slot-light" x="90" y="20" width="64" height="76" rx="4"/>
+    <text x="20" y="128" class="name">窄｜窄｜宽</text>
+    <text x="20" y="148" class="key">⌃⌥⌘4</text>
+    <text x="20" y="170" class="sub">25% · 25% · 50%</text>
+  </g>
+
+  <!-- half-quarters-quarters -->
+  <g transform="translate(796,78)">
+    <rect class="card" width="176" height="192" rx="14"/>
+    <rect class="screen" x="20" y="18" width="136" height="80" rx="6"/>
+    <rect class="slot" x="22" y="20" width="64" height="76" rx="4"/>
+    <rect class="slot" x="89" y="20" width="31" height="76" rx="4"/>
+    <rect class="slot-light" x="123" y="20" width="31" height="76" rx="4"/>
+    <text x="20" y="128" class="name">宽｜窄｜窄</text>
+    <text x="20" y="148" class="key">⌃⌥⌘5</text>
+    <text x="20" y="170" class="sub">50% · 25% · 25%</text>
+  </g>
+
+  <!-- quarter-half-quarter -->
+  <g transform="translate(988,78)">
+    <rect class="card" width="184" height="192" rx="14"/>
+    <rect class="screen" x="20" y="18" width="144" height="80" rx="6"/>
+    <rect class="slot" x="22" y="20" width="32" height="76" rx="4"/>
+    <rect class="slot" x="57" y="20" width="68" height="76" rx="4"/>
+    <rect class="slot-light" x="128" y="20" width="34" height="76" rx="4"/>
+    <text x="20" y="128" class="name">窄｜宽｜窄</text>
+    <text x="20" y="148" class="key">⌃⌥⌘6</text>
+    <text x="20" y="170" class="sub">25% · 50% · 25%</text>
+  </g>
+</svg>
